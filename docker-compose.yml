@@ -1,0 +1,35 @@
+version: '3.8'
+services:
+  service1:
+    build: ./microservices/service1
+    ports:
+      - "3001:3001"
+    networks:
+      - microservices_network
+
+  service2:
+    build: ./microservices/service2
+    ports:
+      - "3002:3002"
+    networks:
+      - microservices_network
+
+  service3:
+    build: ./microservices/service3
+    ports:
+      - "3003:3003"
+    networks:
+      - microservices_network
+
+  gateway:
+    image: nginx:latest
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/nginx.conf
+    ports:
+      - "80:80"
+    networks:
+      - microservices_network
+
+networks:
+  microservices_network:
+    driver: bridge
